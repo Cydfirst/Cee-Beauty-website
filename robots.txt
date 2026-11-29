@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /api/
+Disallow: /admin.html
+Sitemap: https://ceebeautyaesthetics.com.ng/sitemap.xml
