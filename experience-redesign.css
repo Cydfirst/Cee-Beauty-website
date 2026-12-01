@@ -5,3 +5,74 @@
 
 /* Shared shopping bag and saved-items workspace */
 #cartPanel{scroll-margin-top:110px;background:#fff9fc;border:1px solid #ead4df;border-radius:20px;padding:clamp(14px,3vw,30px);box-shadow:0 14px 40px #4b263b12} .cee-bag-tabs{display:flex;gap:8px;padding:5px;background:#f1e0e8;border-radius:12px;margin-bottom:24px}.cee-bag-tabs button{flex:1;background:transparent;color:#6f4058;position:relative;font-weight:600;border-radius:9px;padding:12px 8px}.cee-bag-tabs button[aria-pressed=true]{background:#211820;color:#ffd7e8}.cee-bag-tabs .cee-tab-count,#ceeBagTabCount{position:static;display:inline-block;background:#c486a2;color:white;padding:2px 7px;border-radius:20px;margin-left:4px;font-size:12px}.cee-saved-list{display:grid;gap:12px}.cee-saved-row{display:grid;grid-template-columns:90px 1fr;gap:16px;padding:16px;border:1px solid #ead8e2;border-radius:13px;background:white}.cee-saved-row .cee-product-thumb,.cee-saved-row .cee-photo-placeholder{width:90px;height:100px;object-fit:contain}.cee-saved-row h4{margin:0 0 6px;font-size:16px}.cee-saved-row small,.cee-saved-row strong{display:block;margin:4px 0}.cee-saved-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.cee-saved-actions .cee-secondary,#cartPanel .cee-save-later{background:#f4e5ed;color:#733b58;border:1px solid #e3c6d5}#cartPanel .cee-save-later{display:block;margin-top:8px;font-size:12px;padding:6px 10px}#cartPanel [hidden]{display:none!important}@media(max-width:520px){.cee-saved-row{grid-template-columns:65px 1fr;padding:10px;gap:10px}.cee-saved-row .cee-product-thumb,.cee-saved-row .cee-photo-placeholder{width:65px;height:75px}.cee-bag-tabs button{font-size:13px}}
+
+/* Cee Beauty luxury finish — customer-facing editorial surfaces only.
+   The gradient is taken directly from the approved Admin login.
+   Catalogue, checkout, forms, header navigation and product imagery stay unchanged. */
+:root {
+  --cee-luxe-bg: radial-gradient(ellipse at 70% 10%, #684052, #1d141c 50%, #100d11);
+  --cee-luxe-panel: radial-gradient(ellipse at 95% 0%, #573448, #261b25 52%, #1d141c 100%);
+  --cee-luxe-line: #896477;
+  --cee-luxe-text: #fff1f6;
+  --cee-luxe-muted: #e8ccd9;
+  --cee-luxe-pink: #f5cadc;
+}
+.hero, .services-page-hero, .rental-hero, .visit, .booking-bottom,
+.studio-feature, .services-home-tile, .cee-feature-hero,
+.cee-experience, .cee-home-experience, .rental-cta {
+  background: var(--cee-luxe-bg);
+  color: var(--cee-luxe-text);
+}
+:is(.hero,.services-page-hero,.rental-hero,.visit,.booking-bottom,.studio-feature,.services-home-tile,.cee-feature-hero,.cee-experience,.cee-home-experience,.rental-cta) .eyebrow,
+:is(.hero,.services-page-hero,.rental-hero,.visit,.studio-feature,.services-home-tile,.cee-feature-hero) h1 em,
+:is(.hero,.services-page-hero,.rental-hero,.visit,.studio-feature,.services-home-tile,.cee-feature-hero) h2 em { color: var(--cee-luxe-pink); }
+:is(.hero,.services-page-hero,.rental-hero,.visit,.booking-bottom,.studio-feature,.services-home-tile,.cee-feature-hero,.rental-cta) h1,
+:is(.hero,.services-page-hero,.rental-hero,.visit,.booking-bottom,.studio-feature,.services-home-tile,.cee-feature-hero,.rental-cta) h2 { color:var(--cee-luxe-text); }
+.hero .hero-text, .hero .hero-note, .services-page-hero-copy>p:not(.eyebrow),
+.rental-hero p:not(.eyebrow), .visit-copy>p:not(.eyebrow),
+.studio-feature-copy>p:not(.eyebrow), .services-home-tile-copy p:not(.eyebrow),
+.booking-bottom>p:not(.eyebrow), .rental-cta p, .cee-feature-hero p {color:var(--cee-luxe-muted);}
+:is(.hero,.services-page-hero,.rental-hero,.visit,.booking-bottom,.studio-feature,.rental-cta) .button-pink {
+  background:linear-gradient(105deg,#f5bfd3,#ec9cb9);color:#301e2a;border-color:#e9a7bd;
+  box-shadow:0 5px 18px #0b080b30;
+}
+.hero .button-outline {border-color:#bd91a7;color:#fff1f6;background:#281b2480;}
+:is(.studio-feature,.visit,.services-home-tile,.rental-cta) .text-link,.services-home-tile .tile-link{color:var(--cee-luxe-pink);}
+.hero-photo,.services-page-hero-photo,.rental-hero img,.studio-feature-image,.shop-hero-art {
+  border:1px solid #896477;border-radius:14px;overflow:hidden;box-shadow:0 16px 45px #08050845;
+}
+.shop-hero-art{background:var(--cee-luxe-panel);}
+.shop-hero-tag{background:#211720;color:#f5cadc;border:1px solid #896477;border-radius:5px;}
+.services-home-tile,.rental-cta,.cee-experience,.cee-home-experience,.cee-feature-hero{border:1px solid var(--cee-luxe-line);}
+.services-home-tile{border-radius:16px;box-shadow:0 12px 32px #21172020;}
+/* Preserve the owner-editable skincare image and its existing opacity. */
+.real-deal-art{background:var(--cee-luxe-panel)!important;color:var(--cee-luxe-pink);}
+.real-deal-art span,.real-deal-art small{text-shadow:0 2px 12px #100d11;}
+.shop-model-grid article{background:var(--cee-luxe-panel);color:var(--cee-luxe-text);border:1px solid var(--cee-luxe-line);border-radius:14px;}
+.shop-model-grid article .eyebrow{color:var(--cee-luxe-pink);}
+.shop-model-grid article p:not(.eyebrow){color:var(--cee-luxe-muted);}
+.shop-spotlight-card{border-radius:12px;border:1px solid #896477;}
+.shop-spotlight-card::after{background:linear-gradient(transparent,#100d11e8);}
+.shop-spotlight-card span{background:#211720;color:#f5cadc;border:1px solid #896477;border-radius:4px;}
+.cee-experience-intro h2{color:var(--cee-luxe-text);}
+.cee-experience-intro p{color:var(--cee-luxe-muted);}
+.cee-editorial-card{background:linear-gradient(145deg,#35242f,#201720);border-color:#896477;color:var(--cee-luxe-text);box-shadow:0 8px 24px #08050845;}
+.cee-editorial-card h3{color:var(--cee-luxe-text);}
+.cee-editorial-card p{color:var(--cee-luxe-muted);}
+.cee-editorial-card strong{color:var(--cee-luxe-pink);}
+.cee-editorial-art span{border:1px solid #896477;}
+.visit .contact-card{background:linear-gradient(145deg,#35242f,#211720);border:1px solid var(--cee-luxe-line);border-radius:14px;}
+:is(.hero,.services-page-hero,.rental-hero,.visit,.booking-bottom,.studio-feature,.services-home-tile,.cee-feature-hero,.cee-experience,.cee-home-experience,.rental-cta,.shop-model-grid) :focus-visible,
+.services-home-tile:focus-visible {outline:3px solid #f5cadc;outline-offset:4px;}
+/* Keep all existing navigation controls within narrow mobile screens. */
+@media(max-width:480px){
+  .site-header{gap:8px;padding-inline:4%;}
+  .site-header .brand-wordmark .brand-name{font-size:clamp(17px,4.8vw,21px);white-space:nowrap;}
+  .site-header .brand-wordmark .brand-name small{letter-spacing:2.6px;}
+  .site-header .header-actions{gap:4px;}
+  .site-header .header-search{width:32px;height:32px;margin-right:0;flex-shrink:0;}
+  .site-header .header-bag{padding:6px;}
+  .site-header .menu-toggle{padding:9px 8px;letter-spacing:.5px;}
+}
+/* Keep the rotating collection label a compact editorial caption. */
+.shop-hero-art .shop-hero-tag{font:700 10px var(--sans,Arial,sans-serif);letter-spacing:.16em;line-height:1.4;max-width:calc(100% - 32px);}
