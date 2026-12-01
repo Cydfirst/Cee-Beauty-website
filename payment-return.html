@@ -1,3 +1,22 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171316"><title>Payment confirmation | Cee Beauty</title><link rel="stylesheet" href="style.css"><style>main{max-width:680px;margin:10vh auto;padding:28px}.result{background:#fbf2f6;border-radius:14px;padding:24px}.result h1{font-family:Georgia,serif}</style><link rel="canonical" href="https://ceebeautyaesthetics.com.ng/payment-return.html">
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="experience-redesign.css"></head><body><main><div class="result"><p class="eyebrow">CEE BEAUTY PRODUCT SHOP</p><h1>Checking your payment…</h1><p id="message">Please keep this page open while we verify your transaction securely.</p><p id="order"></p><a href="shop.html">Return to the shop</a> · <a href="index.html#home">Homepage</a></div></main><script>const ref=new URLSearchParams(location.search).get('reference');const msg=document.getElementById('message');const title=document.querySelector('h1');if(!ref){title.textContent='Payment reference not found';msg.textContent='Please contact Cee Beauty with your order details.';}else fetch('/api/verify-payment?reference='+encodeURIComponent(ref)).then(r=>r.json()).then(d=>{if(d.paid){title.textContent='Payment confirmed';msg.textContent='Thank you. Your payment has been verified.';document.getElementById('order').innerHTML='Order number: '+d.order_number+'<br><a href="order-status.html">Track your order ↗</a>';}else{title.textContent='Payment not yet confirmed';msg.textContent='Your payment is not marked successful yet. Please contact Cee Beauty before trying again.';}}).catch(()=>{title.textContent='Unable to verify right now';msg.textContent='Please contact Cee Beauty and share your payment reference.';});</script></body></html>
+<link rel="stylesheet" href="experience-redesign.css"></head><body><main><div class="result"><p class="eyebrow">CEE BEAUTY PRODUCT SHOP</p><h1>Checking your payment…</h1><p id="message">Please keep this page open while we verify your transaction securely.</p><p id="order"></p><a href="shop.html">Return to the shop</a> · <a href="index.html#home">Homepage</a></div></main><script>
+const params=new URLSearchParams(location.search),ref=params.get('reference')||params.get('trxref');
+const msg=document.getElementById('message'),title=document.querySelector('h1'),order=document.getElementById('order');
+const button=document.createElement('button');button.type='button';button.textContent='Check payment status';button.hidden=true;order.after(button);
+let busy=false;
+const delays=[0,2000,4000,8000,12000,15000];
+function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
+async function check(){
+ if(busy||!ref)return;busy=true;button.hidden=true;title.textContent='Checking your payment…';msg.textContent='Please keep this page open. We are securely checking your existing payment. Do not pay again.';
+ for(const delay of delays){
+  await wait(delay);
+  let d;try{const r=await fetch('/api/verify-payment?reference='+encodeURIComponent(ref),{cache:'no-store',signal:AbortSignal.timeout(15000)});d=await r.json();}catch{continue;}
+  if(d.paid){title.textContent='Payment confirmed';msg.textContent='Thank you for shopping with Cee Beauty. Your payment has been verified and your order received.';order.textContent='Order number: '+d.order_number;const a=document.createElement('a');a.href='order-status.html';a.textContent='Track your order';order.append(document.createElement('br'),a);busy=false;return;}
+  if(['review','not_found','failed','reversed','abandoned'].includes(d.status)){title.textContent='Payment requires confirmation';msg.textContent='We could not confirm this payment automatically. If you have been charged, please do not pay again. Contact Cee Beauty with your payment reference.';button.hidden=false;busy=false;return;}
+ }
+ title.textContent='Payment confirmation pending';msg.textContent='Your payment is still being checked. If you have paid, do not pay again. You can check the status here or contact Cee Beauty with your reference.';button.hidden=false;busy=false;
+}
+button.addEventListener('click',check);
+if(ref)check();else{title.textContent='Payment reference not found';msg.textContent='If you have paid, do not pay again. Contact Cee Beauty with your payment reference.';}
+</script></body></html>
