@@ -76,3 +76,6 @@
 }
 /* Keep the rotating collection label a compact editorial caption. */
 .shop-hero-art .shop-hero-tag{font:700 10px var(--sans,Arial,sans-serif);letter-spacing:.16em;line-height:1.4;max-width:calc(100% - 32px);}
+
+/* Visible action confirmation, in the existing Cee Beauty palette. */
+.cee-mini-copy button.cee-picked{background:#efb5ce!important;color:#271721!important;border-color:#b7658b!important;font-weight:700}.cee-mini-copy button.cee-picked:disabled{opacity:.7}#ceeGiftFeedback{color:#89506c;font-weight:650;min-height:1.3em;font-size:.88rem}#ceeActionFeedback{position:fixed;z-index:9999;bottom:20px;left:50%;transform:translate(-50%,14px);max-width:min(90vw,520px);padding:12px 20px;border:1px solid #efb5ce;border-radius:12px;background:#281923;color:#f9d4e4;box-shadow:0 8px 30px #0004;font-weight:650;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s,transform .18s,visibility .18s;text-align:center}#ceeActionFeedback.cee-feedback-visible{opacity:1;visibility:visible;transform:translate(-50%,0)}@media(prefers-reduced-motion:reduce){#ceeActionFeedback{transition:none}}
