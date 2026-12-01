@@ -1,4 +1,4 @@
-import { notifyPaidOrder } from '../_shared/order-email.js';
+import { verifyAndRecord } from '../_shared/payment-verify.js';
 const toHex = bytes => [...new Uint8Array(bytes)].map(x => x.toString(16).padStart(2, '0')).join('');
 const same = (a, b) => { if (a.length !== b.length) return false; let diff = 0; for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i); return diff === 0; };
 async function hmac(secret, message) {
@@ -30,14 +30,16 @@ export async function onRequestPost({ request, env }) {
     if (/^[0-9a-f]{128}$/.test(legacy)) valid = same(await hmac(env.PAYSTACK_SECRET_KEY, raw), legacy);
   }
   if (!valid) return new Response('Invalid signature', { status: 401 });
-  const event = JSON.parse(raw);
-  if (event.event === 'ping') return new Response('OK');
-  if (event.event === 'charge.success') {
-    const d = event.data;
-    const order = await env.DB.prepare('SELECT id,amount_kobo FROM orders WHERE payment_reference=?').bind(d.reference).first();
-    if (order && Number(d.amount) === Number(order.amount_kobo) && d.currency === 'NGN' && d.status === 'success') {
-      await env.DB.prepare("UPDATE orders SET payment_status='paid',fulfilment_status='order_received',updated_at=CURRENT_TIMESTAMP WHERE id=? AND payment_status!='paid'").bind(order.id).run(); await notifyPaidOrder(env,order.id).catch(()=>{});
-    }
-  }
-  return new Response('OK');
+  let event;
+  try { event = JSON.parse(raw); } catch { return new Response('Invalid JSON', {status:400}); }
+  if (event.event !== 'charge.success') return new Response('OK');
+  const ref=event.data?.reference;
+  if (typeof ref !== 'string' || !/^[-A-Za-z0-9._=]{1,200}$/.test(ref)) return new Response('Invalid reference',{status:400});
+  try {
+    // Re-fetch from Paystack; webhook payloads may not contain all fee fields.
+    const result=await verifyAndRecord(env,ref);
+    if (result.body.paid || result.http===404) return new Response('OK');
+    // Leave unmatched or not-yet-verifiable orders pending and allow webhook retry.
+    return new Response('Verification pending',{status:503});
+  } catch { return new Response('Verification pending',{status:503}); }
 }
