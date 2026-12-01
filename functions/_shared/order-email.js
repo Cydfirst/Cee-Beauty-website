@@ -5,7 +5,7 @@ async function send(env,to,subject,html){
  return r.ok;}catch{return false;}
 }
 export async function notifyPaidOrder(env,orderId){
- if(!env.DB||!env.RESEND_API_KEY)return;
+ if(!env.DB||!env.RESEND_API_KEY||env.CEE_PREVIEW_TEST==='yes'||String(env.PAYSTACK_SECRET_KEY||'').startsWith('sk_test_'))return;
  const order=await env.DB.prepare('SELECT * FROM orders WHERE id=?').bind(orderId).first();if(!order||order.payment_status!=='paid')return;
  const items=await env.DB.prepare('SELECT item_name,quantity,unit_amount_kobo,item_data FROM order_items WHERE order_id=?').bind(orderId).all();
  const rows=(items.results||[]).map(x=>{let meta={};try{meta=JSON.parse(x.item_data||'{}')}catch{}const extras=(meta.products||[]).map(p=>`<li>${esc(p.name)} × ${p.qty}</li>`).join('')+(meta.packaging?`<li>Packaging: ${esc(meta.packaging.name)} — ₦${(meta.packaging.price_kobo/100).toLocaleString('en-NG')}</li>`:'')+(meta.message?`<li>Message card — ₦${(meta.card_kobo/100).toLocaleString('en-NG')}: ${esc(meta.message)}</li>`:'');const delivery=meta.delivery_group==='hair'?'Estimated delivery: 1–3 days':'Estimated delivery: 1–2 days';return `<li>${esc(x.item_name)} × ${x.quantity} — ₦${(x.unit_amount_kobo/100).toLocaleString('en-NG')}<br><small>${delivery}</small>${extras?`<ul>${extras}</ul>`:''}</li>`}).join('');
@@ -15,7 +15,7 @@ export async function notifyPaidOrder(env,orderId){
  for(const [event,to,subject,html] of events){if(!to)continue;const claim=await env.DB.prepare('INSERT OR IGNORE INTO order_notifications (order_id,event_key) VALUES (?,?)').bind(orderId,event).run();if(Number(claim.meta?.changes||0)===1){const ok=await send(env,to,subject,html);if(!ok)await env.DB.prepare('DELETE FROM order_notifications WHERE order_id=? AND event_key=?').bind(orderId,event).run();}}
 }
 export async function notifyOrderStatus(env,orderId,status){
- if(!env.DB||!env.RESEND_API_KEY)return;
+ if(!env.DB||!env.RESEND_API_KEY||env.CEE_PREVIEW_TEST==='yes'||String(env.PAYSTACK_SECRET_KEY||'').startsWith('sk_test_'))return;
  const order=await env.DB.prepare('SELECT * FROM orders WHERE id=?').bind(orderId).first();if(!order)return;
  const labels={order_received:'Order received',processing_sourcing:'Processing / sourcing',packaged:'Packaged',dispatched:'Dispatched',delivered:'Delivered',cancelled:'Cancelled'};
  const label=labels[status]||status;const html=`<h2>Your Cee Beauty order is ${esc(label.toLowerCase())}</h2><p>Hello ${esc(order.customer_name)},</p><p>Your order <strong>${esc(order.order_number)}</strong> is now: <strong>${esc(label)}</strong>.</p><p>Thank you for shopping with The Cee Beauty Shop.</p>`;
