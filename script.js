@@ -10,7 +10,7 @@ document.querySelectorAll("[data-whatsapp]").forEach((link) => link.addEventList
 document.querySelectorAll("[data-service]").forEach((link) => link.addEventListener("click", (event) => {
   event.preventDefault();
   const service = link.dataset.service || "";
-  window.location.href = "services.html?service=" + encodeURIComponent(service) + "#booking";
+  window.location.assign("services.html?service=" + encodeURIComponent(service) + "#booking");
 }));
 const menuToggle = document.getElementById("menuToggle");
 const navMenu = document.getElementById("navMenu");
@@ -38,19 +38,22 @@ const serviceOptions = {
   "Lash Extension Services": ["Lash Extension (Classic)", "Lash Extension (Hybrid)", "Lash Extension (Volume)", "Lash Extension (Mega Volume)", "Lash refill", "Lash removal", "Cluster lashes (Hybrid)", "Cluster lashes (Standard Volume)", "Cluster lashes (Heavy Volume)"],
   "Brow Services": ["Brow tint", "Nanoshading / Microshading", "Nano-blading / Nanostrokes", "Microblading", "Microblading removal"],
   "Waxing Services": ["Bikini line", "Chin waxing", "Eyebrow waxing", "Brazilian Wax", "Underarm wax", "Lower belly wax", "Tummy wax", "Lower back wax", "Bum wax", "Hollywood wax", "Full arm wax", "Half arm wax", "Full leg wax", "Half leg wax", "Full body wax (with Brazilian)", "Full body wax (without Brazilian)", "Facial wax", "Nose wax"],
-  "Massage Services": ["Swedish massage", "Deep tissue massage", "Sports massage", "Pre-natal massage", "Aromatherapy massage", "Feet massage", "Full body massage"],
-  "Manicure & Pedicure": ["Pedicure", "Manicure"],
+  "Massage Services": ["Swedish massage", "Deep tissue massage", "Sports massage", "Pre-natal massage", "Feet massage", "Full body massage", "Relaxation massage", "VIP Massage"],
+  "Manicure, Pedicure & Nail Extensions": ["Basic Pedicure", "Basic Manicure", "Acrylic nails", "Gel extensions", "Polygel nails", "BIAB / Builder gel", "Gel-X extensions", "Press-on nail application", "Regular nail polish", "Gel polish", "French tips", "Ombré nails", "Chrome nails", "Custom nail art", "Rhinestones and embellishments", "Acrylic refill", "Gel refill", "Nail repair", "Acrylic removal", "Gel polish removal", "Nail reshaping"],
   "Skin & Removal Services": ["Skin tag removal", "Mole removal", "Spots removal"],
   "Makeup Services": ["Bridal makeup", "Home service makeup", "Makeup (studio walk-in)"]
 };
+let ceeServiceContent={};
 const bookingDate = document.getElementById("bookingDate");
 const bookingServiceOptions = document.getElementById("bookingServiceOptions");
 const bookingType = document.getElementById("bookingType");
 const homeAddressWrap = document.getElementById("homeAddressWrap");
 const bookingAddress = document.getElementById("bookingAddress");
 if (bookingServiceOptions) {
-  bookingServiceOptions.innerHTML = Object.entries(serviceOptions).map(([category, services]) => `<section class="booking-service-group"><h4>${category}</h4><div>${services.map(service => `<label class="booking-service-option"><input type="checkbox" name="services" value="${service.replaceAll('"','&quot;')}"><span>${service}</span></label>`).join("")}</div></section>`).join("");
-  const requestedService = new URLSearchParams(window.location.search).get("service");
+  const escService=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  bookingServiceOptions.innerHTML = Object.keys(serviceOptions).map(category=>{const rows=ceeServiceRows.filter(r=>r.category===category);const groups=[...new Set(rows.map(r=>r.group||'Other treatments'))];return `<section class="booking-service-group" data-category="${escService(category)}"><h4>${escService(category)}</h4>${groups.map(g=>`<div class="cee-service-subgroup">${groups.length>1?`<h5>${escService(g)}</h5>`:''}${rows.filter(r=>(r.group||'Other treatments')===g).map(r=>`<label class="booking-service-option"><input type="checkbox" name="services" value="${escService(r.name)}" data-rate-key="${r.key}"><span>${escService(r.name)}</span><strong data-service-rate="${r.key}">${r.price===null?'Enquire on WhatsApp':'₦'+r.price.toLocaleString('en-NG')}</strong></label>`).join('')}</div>`).join('')}</section>`}).join('');
+  fetch('/api/experience',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(c=>{ceeServiceContent=c.content||{};for(const row of ceeServiceRows){const el=bookingServiceOptions.querySelector(`[data-service-rate="${row.key}"]`),rate=ceeServiceRate(row,ceeServiceContent);if(el)el.textContent=rate===null?'Enquire on WhatsApp':'₦'+rate.toLocaleString('en-NG');}document.dispatchEvent(new Event('cee-service-prices-ready'));}).catch(()=>{});
+  const requestedService = new URLSearchParams(location.search).get("service");
   if (requestedService) {
     const boxes = [...bookingServiceOptions.querySelectorAll('input[name="services"]')];
     const match = boxes.find(box => box.value.toLowerCase() === requestedService.toLowerCase()) || boxes.find(box => box.value.toLowerCase().includes(requestedService.toLowerCase()));
@@ -116,11 +119,12 @@ if (bookingForm) bookingForm.addEventListener("submit", async (event) => {
     "Appointment type: " + appointmentType,
     appointmentType === "Home service" ? "Home service address: " + address : "",
     "Preferred date: " + date, "Preferred start time: " + data.get("time"),
-    "Requested slot duration: 2 hours",
+    ...selected.map(n=>{const r=ceeServiceRows.find(x=>x.name===n),p=r?ceeServiceRate(r,ceeServiceContent):null;return n+": "+(p===null?"Confirm rate":"₦"+p.toLocaleString("en-NG"));}),
     data.get("notes") ? "Additional notes: " + data.get("notes") : ""
   ].filter(Boolean).join("\n");
   const whatsappUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
   window.location.assign(whatsappUrl);
+  if(submitButton){setTimeout(()=>{submitButton.disabled=false;submitButton.textContent="Request appointment via WhatsApp";},1500);}
 });
 
 // Apply owner-managed homepage content when settings have been saved in The Cee Shop.
