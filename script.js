@@ -84,14 +84,6 @@ if (bookingDate) {
     }
   });
 }
-document.querySelectorAll(".category-select").forEach((button) => button.addEventListener("click", () => {
-  const category = button.dataset.category;
-  document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
-  if (bookingServiceOptions) {
-    const group = [...bookingServiceOptions.querySelectorAll(".booking-service-group")].find(x => x.querySelector("h4")?.textContent === category);
-    group?.querySelector("input")?.focus();
-  }
-}));
 const bookingForm = document.getElementById("bookingForm");
 if (bookingForm) bookingForm.addEventListener("submit", async (event) => {
   event.preventDefault();
