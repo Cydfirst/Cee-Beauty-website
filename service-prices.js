@@ -23,10 +23,18 @@ const ceeServiceRows = [
   },
   {
     "category": "Lash Extension Services",
-    "name": "Classic — Open Eye / Doll Eye",
+    "name": "Classic — Open Eye",
     "key": "service_price_lash_regular_0_3",
     "price": 14000,
     "group": "Classic · Regular"
+  },
+  {
+    "category": "Lash Extension Services",
+    "name": "Classic — Doll Eye",
+    "key": "service_price_lash_regular_0_3_doll",
+    "price": 14000,
+    "group": "Classic · Regular",
+    "sharedPriceKey": "service_price_lash_regular_0_3"
   },
   {
     "category": "Lash Extension Services",
@@ -51,10 +59,18 @@ const ceeServiceRows = [
   },
   {
     "category": "Lash Extension Services",
-    "name": "Hybrid — Open Eye / Doll Eye",
+    "name": "Hybrid — Open Eye",
     "key": "service_price_lash_regular_1_3",
     "price": 23000,
     "group": "Hybrid · Regular"
+  },
+  {
+    "category": "Lash Extension Services",
+    "name": "Hybrid — Doll Eye",
+    "key": "service_price_lash_regular_1_3_doll",
+    "price": 23000,
+    "group": "Hybrid · Regular",
+    "sharedPriceKey": "service_price_lash_regular_1_3"
   },
   {
     "category": "Lash Extension Services",
@@ -79,10 +95,18 @@ const ceeServiceRows = [
   },
   {
     "category": "Lash Extension Services",
-    "name": "Volume — Open Eye / Doll Eye",
+    "name": "Volume — Open Eye",
     "key": "service_price_lash_regular_2_3",
     "price": 27000,
     "group": "Volume · Regular"
+  },
+  {
+    "category": "Lash Extension Services",
+    "name": "Volume — Doll Eye",
+    "key": "service_price_lash_regular_2_3_doll",
+    "price": 27000,
+    "group": "Volume · Regular",
+    "sharedPriceKey": "service_price_lash_regular_2_3"
   },
   {
     "category": "Lash Extension Services",
@@ -107,10 +131,18 @@ const ceeServiceRows = [
   },
   {
     "category": "Lash Extension Services",
-    "name": "Mega Volume — Open Eye / Doll Eye",
+    "name": "Mega Volume — Open Eye",
     "key": "service_price_lash_regular_3_3",
     "price": 31000,
     "group": "Mega Volume · Regular"
+  },
+  {
+    "category": "Lash Extension Services",
+    "name": "Mega Volume — Doll Eye",
+    "key": "service_price_lash_regular_3_3_doll",
+    "price": 31000,
+    "group": "Mega Volume · Regular",
+    "sharedPriceKey": "service_price_lash_regular_3_3"
   },
   {
     "category": "Lash Extension Services",
@@ -135,10 +167,18 @@ const ceeServiceRows = [
   },
   {
     "category": "Lash Extension Services",
-    "name": "Classic — Open Eye / Doll Eye (Wispy)",
+    "name": "Classic — Open Eye (Wispy)",
     "key": "service_price_lash_wispy_0_3",
     "price": 16500,
     "group": "Classic · Wispy"
+  },
+  {
+    "category": "Lash Extension Services",
+    "name": "Classic — Doll Eye (Wispy)",
+    "key": "service_price_lash_wispy_0_3_doll",
+    "price": 16500,
+    "group": "Classic · Wispy",
+    "sharedPriceKey": "service_price_lash_wispy_0_3"
   },
   {
     "category": "Lash Extension Services",
@@ -163,10 +203,18 @@ const ceeServiceRows = [
   },
   {
     "category": "Lash Extension Services",
-    "name": "Hybrid — Open Eye / Doll Eye (Wispy)",
+    "name": "Hybrid — Open Eye (Wispy)",
     "key": "service_price_lash_wispy_1_3",
     "price": 25000,
     "group": "Hybrid · Wispy"
+  },
+  {
+    "category": "Lash Extension Services",
+    "name": "Hybrid — Doll Eye (Wispy)",
+    "key": "service_price_lash_wispy_1_3_doll",
+    "price": 25000,
+    "group": "Hybrid · Wispy",
+    "sharedPriceKey": "service_price_lash_wispy_1_3"
   },
   {
     "category": "Lash Extension Services",
@@ -191,10 +239,18 @@ const ceeServiceRows = [
   },
   {
     "category": "Lash Extension Services",
-    "name": "Volume — Open Eye / Doll Eye (Wispy)",
+    "name": "Volume — Open Eye (Wispy)",
     "key": "service_price_lash_wispy_2_3",
     "price": 29000,
     "group": "Volume · Wispy"
+  },
+  {
+    "category": "Lash Extension Services",
+    "name": "Volume — Doll Eye (Wispy)",
+    "key": "service_price_lash_wispy_2_3_doll",
+    "price": 29000,
+    "group": "Volume · Wispy",
+    "sharedPriceKey": "service_price_lash_wispy_2_3"
   },
   {
     "category": "Lash Extension Services",
@@ -219,10 +275,18 @@ const ceeServiceRows = [
   },
   {
     "category": "Lash Extension Services",
-    "name": "Mega Volume — Open Eye / Doll Eye (Wispy)",
+    "name": "Mega Volume — Open Eye (Wispy)",
     "key": "service_price_lash_wispy_3_3",
     "price": 33000,
     "group": "Mega Volume · Wispy"
+  },
+  {
+    "category": "Lash Extension Services",
+    "name": "Mega Volume — Doll Eye (Wispy)",
+    "key": "service_price_lash_wispy_3_3_doll",
+    "price": 33000,
+    "group": "Mega Volume · Wispy",
+    "sharedPriceKey": "service_price_lash_wispy_3_3"
   },
   {
     "category": "Waxing Services",
@@ -624,4 +688,4 @@ const ceeServiceRows = [
     "price": 120000
   }
 ];
-function ceeServiceRate(row,content={}){const v=content[row.key];return v!==undefined&&v!==null&&String(v).trim()!==""&&Number.isFinite(Number(v))&&Number(v)>=0?Number(v):row.price;}
+function ceeServiceRate(row,content={}){const v=content[row.sharedPriceKey||row.key];return v!==undefined&&v!==null&&String(v).trim()!==""&&Number.isFinite(Number(v))&&Number(v)>=0?Number(v):row.price;}
