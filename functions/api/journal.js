@@ -1,0 +1,2 @@
+import {journal,published,minutes} from '../_shared/journal-store.js';import {json} from '../_shared/admin-auth.js';
+export async function onRequestGet({env}){try{const s=await journal(env.DB);return json({articles:s.articles.filter(published).map(a=>({slug:a.slug,title:a.title,category:a.category,description:a.description,cover:a.cover,minutes:minutes(a)})),homeSlugs:s.settings.homeSlugs});}catch{return json({error:'Journal unavailable'},503);}}
