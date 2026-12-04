@@ -114,6 +114,7 @@ if (bookingForm) bookingForm.addEventListener("submit", async (event) => {
     ...selected.map(n=>{const r=ceeServiceRows.find(x=>x.name===n),p=r?ceeServiceRate(r,ceeServiceContent):null;return n+": "+(p===null?"Confirm rate":"₦"+p.toLocaleString("en-NG"));}),
     data.get("notes") ? "Additional notes: " + data.get("notes") : ""
   ].filter(Boolean).join("\n");
+  window.ceeTrack?.("generate_lead",{lead_source:"appointment_whatsapp"});
   const whatsappUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
   window.location.assign(whatsappUrl);
   if(submitButton){setTimeout(()=>{submitButton.disabled=false;submitButton.textContent="Request appointment via WhatsApp";},1500);}
