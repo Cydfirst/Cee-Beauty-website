@@ -51,3 +51,6 @@ export async function onRequestGet({ env, request }) {
     }, 503);
   }
 }
+
+import {makeQuote} from '../_shared/route-pricing.js';
+export async function onRequestPost({env,request}){try{if(!env.DB)return json({error:'Delivery unavailable.'},503);return json(await makeQuote(env,await request.json()));}catch(e){return json({error:e.message?.startsWith('D1_')?'Delivery temporarily unavailable.':e.message||'Unable to calculate delivery.'},400);}}
