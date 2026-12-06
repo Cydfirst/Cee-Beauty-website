@@ -9,7 +9,7 @@ function direct(){const d=$('directShop');if(!d)return;document.querySelector('[
 function route(hash){let key=hash.replace(/^#/,'');try{key=decodeURIComponent(key)}catch{return}if(!key)return;let target;
  if($('directShop')){
   if(key==='partnerShop'||key==='regirl'){document.querySelector('[data-main-tab="partners"]')?.click();target=$('partnerShop');}
-  else if(['bag','cartPanel','wishlist','my-wishlist'].includes(key)){direct();const saved=key==='wishlist'||key==='my-wishlist';const p=$('cartPanel');p.hidden=false;if(window.ceeShowBagTab)window.ceeShowBagTab(saved?'saved':'bag',false);else $(saved?'ceeSavedTab':'ceeBagTab')?.click();target=p;}
+  else if(['bag','cartPanel','wishlist','my-wishlist'].includes(key)){direct();const saved=key==='wishlist'||key==='my-wishlist';const p=$('cartPanel');p.hidden=false;if(window.ceeShowBagTab)window.ceeShowBagTab(saved?'saved':'bag',false);else $(saved?'ceeSavedTab':'ceeBagTab')?.click();if(!saved&&typeof cart!=='undefined')window.ceeAnalyticsViewCart?.(cart);target=p;}
   else if(['directShop','productSearch','ceeExperience'].includes(key)){direct();target=key==='directShop'&&new URLSearchParams(location.search).has('category')?($('productGrid')?.children.length?$('productGrid'):visible($('hairEditHeading'))?$('hairEditHeading'):$(key)):$(key);}
   else target=$(key);
  }else target=$(key);
