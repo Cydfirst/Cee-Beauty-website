@@ -1,1 +1,13 @@
-{"version": 1, "include": ["/api/*", "/journal", "/journal/*", "/product/*", "/sitemap.xml", "/merchant-feed.xml"], "exclude": []}
+{
+  "version": 1,
+  "include": [
+    "/api/*",
+    "/journal",
+    "/journal/*",
+    "/product/*",
+    "/sitemap.xml",
+    "/merchant-feed.xml",
+    "/regional-inventory.xml"
+  ],
+  "exclude": []
+}
