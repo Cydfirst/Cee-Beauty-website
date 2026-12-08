@@ -1,9 +1,10 @@
+import {ensureRecords,normalAppointmentWhere} from '../../_shared/record-store.js';
 import { isAdmin, json } from '../../_shared/admin-auth.js';
 const allowed=['pending','confirmed','declined','cancelled'];
 export async function onRequest({request,env}){
  if(!await isAdmin(request,env))return json({error:'Please log in.'},401);
  if(!env.DB)return json({error:'D1 database binding DB is missing.'},503);
- if(request.method==='GET'){const r=await env.DB.prepare('SELECT * FROM appointments ORDER BY appointment_date DESC,start_time DESC LIMIT 100').all();return json({appointments:(r.results||[]).map(x=>({...x,services:JSON.parse(x.services_json||'[]')}))});}
+ if(request.method==='GET'){await ensureRecords(env.DB);const r=await env.DB.prepare(`SELECT * FROM appointments WHERE ${normalAppointmentWhere()} ORDER BY appointment_date DESC,start_time DESC LIMIT 100`).all();return json({appointments:(r.results||[]).map(x=>({...x,services:JSON.parse(x.services_json||'[]')}))});}
  if(request.method==='PATCH'){
   const b=await request.json();if(!allowed.includes(b.status))return json({error:'Invalid appointment status.'},400);
   if(b.status==='confirmed'){
