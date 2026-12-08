@@ -1,6 +1,10 @@
+User-agent: Googlebot
+User-agent: Googlebot-Image
 User-agent: *
+Allow: /api/media?key=products
 Disallow: /api/
 Disallow: /admin
 Disallow: /payment-return
 Disallow: /order-status
+
 Sitemap: https://ceebeautyaesthetics.com.ng/sitemap.xml
