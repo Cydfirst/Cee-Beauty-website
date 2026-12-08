@@ -1,3 +1,4 @@
+import {ensureRecords,normalOrderWhere} from '../../_shared/record-store.js';
 import { isAdmin, json } from '../../_shared/admin-auth.js';
 import {getPickup} from '../../_shared/pickup-config.js';
 import {ensureQuotes} from '../../_shared/route-pricing.js';
@@ -7,7 +8,9 @@ export async function onRequest({request,env}){
  if(!await isAdmin(request,env))return json({error:'Please log in.'},401);
  if(!env.DB)return json({error:'D1 database binding DB is missing.'},503);
  if(request.method==='GET'){
-  const r=await env.DB.prepare('SELECT * FROM orders ORDER BY created_at DESC LIMIT 100').all();
+  await ensureRecords(env.DB);
+  const requestedId=new URL(request.url).searchParams.get('id');
+  const r=requestedId?await env.DB.prepare('SELECT * FROM orders WHERE id=? LIMIT 1').bind(requestedId).all():await env.DB.prepare(`SELECT * FROM orders WHERE ${normalOrderWhere()} ORDER BY created_at DESC LIMIT 100`).all();
   const ids=(r.results||[]).map(x=>x.id);let items=[];if(ids.length){const marks=ids.map(()=>'?').join(',');const q=await env.DB.prepare(`SELECT order_id,item_name,quantity,unit_amount_kobo,item_data FROM order_items WHERE order_id IN (${marks})`).bind(...ids).all();items=q.results||[];}
   await ensureQuotes(env.DB);const plans=ids.length?(await env.DB.prepare(`SELECT order_id,plan FROM cee_private_order_routes WHERE order_id IN (${ids.map(()=>'?').join(',')})`).bind(...ids).all()).results:[];return json({orders:(r.results||[]).map(o=>({...o,route:JSON.parse(plans.find(p=>p.order_id===o.id)?.plan||'null'),items:items.filter(i=>i.order_id===o.id)}))});
  }
