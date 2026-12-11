@@ -97,15 +97,19 @@ if (bookingForm) bookingForm.addEventListener("submit", async (event) => {
   if (!appointmentType) { alert("Please choose walk-in/studio or home service."); return; }
   const address = String(data.get("address") || "").trim();
   if (appointmentType === "Home service" && !address) { alert("Please enter your home service address."); return; }
-  // Build WhatsApp content first and navigate in the same tab; this avoids blank-tab
-  // popup behavior that can fail on iOS Safari and Android browsers. Send the API
-  // registration as a background best-effort request without delaying WhatsApp.
+  // Save the request before offering the WhatsApp handoff.
   const submitButton = bookingForm.querySelector('button[type="submit"]');
-  if (submitButton) { submitButton.disabled = true; submitButton.textContent = "Opening WhatsApp…"; }
+  if (submitButton) { submitButton.disabled = true; submitButton.textContent = "Saving appointment…"; }
   const appointmentPayload = {name:String(data.get("name")),phone:String(data.get("phone")),date,time:String(data.get("time")).replace(/\s*(am|pm)/i, "").replace(/^0?(\d{1,2}):(\d{2})$/, (_,h,m)=>{let hour=Number(h);const ap=String(data.get("time")).toLowerCase().includes("pm");if(hour===12)hour=ap?12:0;else if(ap)hour+=12;return String(hour).padStart(2,"0")+":"+m;}),services:selected,appointment_type:appointmentType,address,notes:String(data.get("notes")||"")};
-  try { fetch("/api/appointments", {method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(appointmentPayload),keepalive:true}).catch(()=>{}); } catch {}
+  let saved;
+  try {
+    const response=await fetch("/api/appointments",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(appointmentPayload)});
+    saved=await response.json();if(!response.ok||!saved.ok)throw Error(saved.error||"Could not save your request.");
+  }catch(err){alert(err.message||"Could not save your request. Please try again or contact us.");window.dispatchEvent(new Event('cee-availability-refresh'));if(submitButton){submitButton.disabled=false;submitButton.textContent="Request appointment via WhatsApp";}return;}
+
   const message = [
     "Hello Cee Beauty Aesthetics! I'd like to request an appointment.",
+    "Appointment reference: " + saved.reference,
     "Name: " + data.get("name"), "Phone: " + data.get("phone"),
     "Selected services: " + selected.join(", "),
     "Appointment type: " + appointmentType,
@@ -114,10 +118,9 @@ if (bookingForm) bookingForm.addEventListener("submit", async (event) => {
     ...selected.map(n=>{const r=ceeServiceRows.find(x=>x.name===n),p=r?ceeServiceRate(r,ceeServiceContent):null;return n+": "+(p===null?"Confirm rate":"₦"+p.toLocaleString("en-NG"));}),
     data.get("notes") ? "Additional notes: " + data.get("notes") : ""
   ].filter(Boolean).join("\n");
-  window.ceeTrack?.("generate_lead",{lead_source:"appointment_whatsapp"});
+  window.ceeTrack?.("generate_lead",{lead_source:"appointment_request"});
   const whatsappUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
-  window.location.assign(whatsappUrl);
-  if(submitButton){setTimeout(()=>{submitButton.disabled=false;submitButton.textContent="Request appointment via WhatsApp";},1500);}
+  const result=document.createElement('div');result.className='cee-premium-card';result.setAttribute('role','status');const title=document.createElement('h3');title.textContent='Appointment request received';const detail=document.createElement('p');detail.textContent='Reference: '+saved.reference+'. Your request is pending confirmation. Continue on WhatsApp to discuss availability and your deposit.';const link=document.createElement('a');link.className='button button-pink';link.href=whatsappUrl;link.textContent='Continue on WhatsApp';result.append(title,detail,link);bookingForm.replaceWith(result);result.scrollIntoView({block:'center'});
 });
 
 // Apply owner-managed homepage content when settings have been saved in The Cee Shop.
