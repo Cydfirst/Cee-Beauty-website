@@ -4,3 +4,58 @@
 .admin-page:not(.admin-login-mode){background:var(--a-bg);color:var(--a-ink)}.admin-page #dashboard{background:var(--a-bg);font:14px/1.5 system-ui,Arial,sans-serif;grid-template-columns:245px minmax(0,1fr)}.cee-admin-sidebar{background:var(--a-side);color:var(--a-sideink);padding:24px 15px;gap:12px}.cee-admin-brand{display:flex;text-align:left;align-items:center;gap:12px;padding:0 7px 24px}.cee-admin-brand img{width:42px;height:42px}.cee-admin-brand h2{font:20px Georgia,serif;margin:0}.cee-admin-sidebar nav{gap:3px}.cee-admin-sidebar nav button{border-radius:8px;padding:10px;min-height:38px;color:var(--a-sideink);font:500 13px system-ui,Arial}.cee-admin-sidebar nav button.active{background:#f0bfd4;color:#3e2332;box-shadow:none}.admin2-group{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:#b49aa9;margin:18px 10px 4px;font-weight:700}.cee-admin-main{padding:0 30px 30px}.cee-admin-toolbar{position:sticky;top:0;z-index:8;background:var(--a-bg);padding:16px 0;border-bottom:1px solid var(--a-line);margin-bottom:24px}.cee-admin-toolbar h1{color:var(--a-ink);font:36px/1.1 Georgia,serif;letter-spacing:-.04em}.cee-admin-toolbar small{color:var(--a-accent)}.admin-page:not(.admin-login-mode) #adminStatus{background:var(--a-paper);color:var(--a-ink);border-color:var(--a-line)}
 .admin-page .admin-panel,.admin-page .cee-dark-panel,.admin-page .cee-admin-metrics article{background:var(--a-paper);color:var(--a-ink);border:1px solid var(--a-line);border-radius:14px;box-shadow:0 8px 28px #2d172908}.admin-page .admin-panel h2,.admin-page .cee-dark-panel h2,.admin-page .cee-dark-panel h3,.admin-page .admin-panel h3,.admin-page .cee-admin-block h3,.admin-page .cee-admin-block h4{color:var(--a-ink)}.admin-page .admin-panel h2{font:24px Georgia,serif}.admin-page .admin-panel label,.admin-page .admin-muted,.admin-page .hair-price-field,.admin-page .cee-dark-panel p,.admin-page .cee-admin-block p,.admin-page .cee-admin-block small,.admin-page .cee-admin-metrics small{color:var(--a-muted)!important}.admin-page .admin-row,.admin-page .cee-admin-block,.admin-page .cee-admin-feature-overview button{background:var(--a-paper);color:var(--a-ink);border-color:var(--a-line)}.admin-page .cee-admin-summary-row{border-color:var(--a-line)}.admin-page .cee-admin-summary-row b,.admin-page .cee-admin-metrics strong,.admin-page .cee-admin-feature-overview small,.admin-page .cee-admin-feature-overview svg,.admin-page .cee-panel-heading button{color:var(--a-accent)}.admin-page .cee-admin-main input:not([type=checkbox]):not([type=radio]),.admin-page .cee-admin-main textarea,.admin-page .cee-admin-main select,.admin-page .cee-admin-search{background:var(--a-paper);color:var(--a-ink);border-color:var(--a-line);border-radius:8px}.admin-page .cee-admin-main input::placeholder,.admin-page .cee-admin-main textarea::placeholder{color:var(--a-muted)}.admin-page .cee-admin-main .admin-btn{background:#a94a71;color:white;border:1px solid #a94a71;border-radius:8px;font:600 12px system-ui,Arial;min-height:38px}.admin-page .cee-admin-main .admin-btn.secondary{background:var(--a-paper);color:var(--a-ink);border-color:var(--a-line)}.admin-page .cee-admin-main .admin-btn:disabled{opacity:.55;cursor:not-allowed}.admin-page .cee-welcome{background:linear-gradient(110deg,#30212d,#81506b);color:#fff1f7;border-radius:14px}.admin-page .cee-welcome h2,.admin-page .cee-welcome p{color:#fff1f7}.admin2-quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.a2-split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:16px;margin:12px 0}.a2-card{background:var(--a-paper);border:1px solid var(--a-line);border-radius:14px;padding:16px;min-width:0}.a2-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.a2-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.a2-calendar button,.a2-day{min-width:0;min-height:65px;border:1px solid var(--a-line);background:var(--a-paper);color:var(--a-ink);border-radius:8px;text-align:left;padding:6px;font:inherit;cursor:pointer}.a2-calendar button[aria-pressed=true]{outline:2px solid var(--a-accent);background:var(--a-soft)}.a2-calendar button:disabled{opacity:.45;cursor:not-allowed}.a2-calendar small{display:block;color:var(--a-accent);font-size:10px;line-height:1.35}.a2-week{font-size:11px;color:var(--a-muted);text-align:center;padding:4px}.a2-item{border-bottom:1px solid var(--a-line);padding:12px 0;overflow-wrap:anywhere}.a2-item:last-child{border-bottom:0}.a2-pill{display:inline-block;background:var(--a-soft);color:var(--a-accent);padding:3px 8px;border-radius:99px;font-size:11px;font-weight:650}.a2-pill.confirmed{background:#dfeee6;color:#306749}.a2-pill.block{background:#eee8e2;color:#705b46}.a2-muted{color:var(--a-muted);font-size:12px}.a2-dialog{width:min(540px,calc(100% - 24px));max-height:90vh;overflow:auto;border:1px solid var(--a-line);border-radius:15px;background:var(--a-paper);color:var(--a-ink);padding:22px;box-shadow:0 20px 80px #0004}.a2-dialog::backdrop{background:#150e19a0}.a2-dialog label{display:block;margin:9px 0}.a2-dialog input:not([type=checkbox]),.a2-dialog select,.a2-dialog textarea{display:block;width:100%;padding:9px;border:1px solid var(--a-line);background:var(--a-paper);color:var(--a-ink);border-radius:8px}.a2-dialog .a2-row{margin-top:14px}.a2-preview-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.a2-preview-slots span{padding:8px;border:1px solid var(--a-line);border-radius:8px}.a2-preview-slots .unavailable{color:var(--a-muted);text-decoration:line-through}.a2-feedback{color:var(--a-accent);font-size:12px;min-height:20px}.a2-list-filter{width:min(360px,100%);padding:10px;border:1px solid var(--a-line)}.a2-list-filter[hidden]{display:none}.a2-theme{white-space:nowrap}.admin-page .cee-admin-main :focus-visible{outline:2px solid var(--a-accent);outline-offset:2px}
 @media(max-width:1000px){.a2-split{grid-template-columns:1fr}.cee-admin-main{padding:0 18px 70px}.admin-page #dashboard{grid-template-columns:205px minmax(0,1fr)}}@media(max-width:850px){.admin-page #dashboard{grid-template-columns:1fr}.cee-admin-sidebar{position:static;height:auto;padding:10px;gap:6px}.cee-admin-brand{padding:0 8px 8px}.cee-admin-sidebar nav{display:flex;overflow-x:auto}.admin2-group{display:none}.cee-admin-sidebar nav button{flex-shrink:0;width:auto}.cee-admin-main{padding:0 13px 85px}.cee-admin-toolbar{position:static}.cee-admin-toolbar h1{font-size:29px}.a2-calendar button{min-height:54px;padding:4px;font-size:12px}.a2-calendar small{font-size:9px}}
+
+/* Visual corrections: restore the original sign-in treatment independently
+   of the dashboard theme. Keep the existing layout and theme toggle. */
+.admin-page.admin-login-mode .admin-wrap {
+  background: radial-gradient(ellipse at 70% 10%, #684052, #1d141c 50%, #100d11);
+}
+.admin-page.admin-login-mode #loginPanel {
+  background: #211720;
+  color: #f7e6ef;
+  border-color: #896477;
+  border-radius: 18px;
+  box-shadow: 0 18px 60px #0008;
+}
+.admin-page.admin-login-mode #loginPanel h2,
+.admin-page.admin-login-mode #loginPanel .eyebrow { color: #f5cadc; }
+.admin-page.admin-login-mode #loginPanel .admin-login-subtitle,
+.admin-page.admin-login-mode #loginPanel label { color: #ead3df !important; }
+.admin-page.admin-login-mode #loginPanel input {
+  background: #120f13;
+  color: #f7e6ef;
+  border-color: #896477;
+}
+.admin-page.admin-login-mode #loginPanel input::placeholder { color: #cbb5c1; opacity: 1; }
+.admin-page.admin-login-mode #loginPanel .admin-btn { background: #f0b4cb; color: #301e2a; border-color: #e9a7bd; }
+
+/* The feature tiles use a light surface in light mode and a dark surface in
+   dark mode. Override legacy forced pale text only where the tile is light. */
+.admin-page:not(.admin2-dark) { --a-muted: #51444d; --a-accent: #853755; }
+.admin-page:not(.admin2-dark) #dashboard .cee-admin-feature-overview button {
+  color: #2a2228 !important;
+}
+.admin-page:not(.admin2-dark) #dashboard .cee-admin-feature-overview small,
+.admin-page:not(.admin2-dark) #dashboard .cee-admin-feature-overview svg {
+  color: #793754 !important;
+  opacity: 1;
+}
+/* Legacy workspace surfaces remain white in both modes, as before. */
+.admin-page .cee-admin-main .admin-panel label,
+.admin-page .cee-admin-main .hair-price-field,
+.admin-page .cee-admin-main .admin-panel .admin-muted,
+.admin-page .cee-admin-main .cee-admin-block small,
+.admin-page .cee-admin-main .cee-admin-block p,
+.admin-page .cee-admin-main .cee-dark-panel p,
+.admin-page .cee-admin-main .cee-admin-metrics small {
+  color: #51444d !important;
+  opacity: 1;
+}
+.admin-page .cee-admin-main .cee-manage .cee-small:not(.cee-preview-banner *) {
+  color: #51444d;
+  opacity: 1;
+}
+.admin-page .cee-admin-main .cee-admin-metrics strong { color: #392331 !important; }
+.admin-page .cee-admin-main .cee-admin-search { color: #793754; }
+.admin-page .cee-admin-main input::placeholder,
+.admin-page .cee-admin-main textarea::placeholder { opacity: 1; }
