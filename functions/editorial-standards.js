@@ -1,0 +1,4 @@
+import {getProfile} from './_shared/editorial.js';
+import {shell} from './_shared/journal-render.js';
+import {esc} from './_shared/journal-store.js';
+export async function onRequestGet({env}){try{const p=await getProfile(env.DB);return new Response(shell('Editorial standards','How Cee Beauty approaches beauty content, authorship, sources and corrections.','/editorial-standards',`<main class="j-article cee-info-page"><a class="j-link" href="/journal">← The Journal</a><h1>Our editorial standards</h1><p>${esc(p.policy)}</p><h2>Who publishes the Journal?</h2><p>${esc(p.author)}</p><p>${esc(p.bio)}</p><h2>Corrections and feedback</h2><p>${esc(p.contact)}</p><p><a class="j-link" href="/#contact">Contact Cee Beauty</a></p><p><a href="/about">About the studio</a></p></main>`,null),{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store'}})}catch{return new Response('Temporarily unavailable',{status:503})}}
