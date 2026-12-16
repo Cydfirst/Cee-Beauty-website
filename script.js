@@ -34,15 +34,8 @@ try { const count = JSON.parse(localStorage.getItem("ceeBeautyCart") || "[]").re
 
 
 // Free appointment-request flow: the client sends their preferred details to Cee Beauty on WhatsApp.
-const serviceOptions = {
-  "Lash Extension Services": ["Lash Extension (Classic)", "Lash Extension (Hybrid)", "Lash Extension (Volume)", "Lash Extension (Mega Volume)", "Lash refill", "Lash removal", "Cluster lashes (Hybrid)", "Cluster lashes (Standard Volume)", "Cluster lashes (Heavy Volume)"],
-  "Brow Services": ["Brow tint", "Nanoshading / Microshading", "Nano-blading / Nanostrokes", "Microblading", "Microblading removal"],
-  "Waxing Services": ["Bikini line", "Chin waxing", "Eyebrow waxing", "Brazilian Wax", "Underarm wax", "Lower belly wax", "Tummy wax", "Lower back wax", "Bum wax", "Hollywood wax", "Full arm wax", "Half arm wax", "Full leg wax", "Half leg wax", "Full body wax (with Brazilian)", "Full body wax (without Brazilian)", "Facial wax", "Nose wax"],
-  "Massage Services": ["Swedish massage", "Deep tissue massage", "Sports massage", "Pre-natal massage", "Feet massage", "Full body massage", "Relaxation massage", "VIP Massage"],
-  "Manicure, Pedicure & Nail Extensions": ["Basic Pedicure", "Basic Manicure", "Acrylic nails", "Gel extensions", "Polygel nails", "BIAB / Builder gel", "Gel-X extensions", "Press-on nail application", "Regular nail polish", "Gel polish", "French tips", "Ombré nails", "Chrome nails", "Custom nail art", "Rhinestones and embellishments", "Acrylic refill", "Gel refill", "Nail repair", "Acrylic removal", "Gel polish removal", "Nail reshaping"],
-  "Skin & Removal Services": ["Skin tag removal", "Mole removal", "Spots removal"],
-  "Makeup Services": ["Bridal makeup", "Home service makeup", "Makeup (studio walk-in)"]
-};
+const serviceOptions = Object.create(null);
+let ceeCatalogReady=false;
 let ceeServiceContent={};
 const bookingDate = document.getElementById("bookingDate");
 const bookingServiceOptions = document.getElementById("bookingServiceOptions");
@@ -50,22 +43,30 @@ const bookingType = document.getElementById("bookingType");
 const homeAddressWrap = document.getElementById("homeAddressWrap");
 const bookingAddress = document.getElementById("bookingAddress");
 if (bookingServiceOptions) {
-  const escService=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  bookingServiceOptions.innerHTML = Object.keys(serviceOptions).map(category=>{const rows=ceeServiceRows.filter(r=>r.category===category);const groups=[...new Set(rows.map(r=>r.group||'Other treatments'))];return `<section class="booking-service-group" data-category="${escService(category)}"><h4>${escService(category)}</h4>${groups.map(g=>`<div class="cee-service-subgroup">${groups.length>1?`<h5>${escService(g)}</h5>`:''}${rows.filter(r=>(r.group||'Other treatments')===g).map(r=>`<label class="booking-service-option"><input type="checkbox" name="services" value="${escService(r.name)}" data-rate-key="${r.key}"><span>${escService(r.name)}</span><strong data-service-rate="${r.key}">${r.price===null?'Enquire on WhatsApp':'₦'+r.price.toLocaleString('en-NG')}</strong></label>`).join('')}</div>`).join('')}</section>`}).join('');
-  fetch('/api/experience',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(c=>{ceeServiceContent=c.content||{};for(const row of ceeServiceRows){const el=bookingServiceOptions.querySelector(`[data-service-rate="${row.key}"]`),rate=ceeServiceRate(row,ceeServiceContent);if(el)el.textContent=rate===null?'Enquire on WhatsApp':'₦'+rate.toLocaleString('en-NG');}document.dispatchEvent(new Event('cee-service-prices-ready'));}).catch(()=>{});
-  const requestedService = new URLSearchParams(location.search).get("service");
-  if (requestedService) {
-    const boxes = [...bookingServiceOptions.querySelectorAll('input[name="services"]')];
-    const match = boxes.find(box => box.value.toLowerCase() === requestedService.toLowerCase()) || boxes.find(box => box.value.toLowerCase().includes(requestedService.toLowerCase()));
-    if (match) match.checked = true;
-  }
+ const escService=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const next=document.getElementById('ceeBookNext');next.disabled=true;
+ bookingServiceOptions.innerHTML='<p role="status">Loading current services…</p>';
+ fetch('/api/services',{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error();return r.json()}).then(c=>{
+  ceeServiceRows.splice(0,ceeServiceRows.length,...c.treatments);ceeServiceContent={};
+  for(const k of Object.keys(serviceOptions))delete serviceOptions[k];
+  for(const cat of c.categories)serviceOptions[cat.name]=c.treatments.filter(r=>r.categoryId===cat.id);
+  const grid=document.getElementById('serviceCategoryGrid');
+  if(grid)grid.innerHTML=c.categories.map(cat=>`<article class="service-category-card">${cat.image?`<img alt="${escService(cat.name)}" class="cee-service-photo" src="${escService(cat.image)}" loading="lazy">`:''}<h3>${escService(cat.name)}</h3><p>${escService(cat.intro)}</p><a class="text-link" href="/services/${encodeURIComponent(cat.id)}">Treatment guide &amp; prices →</a><button class="text-link category-select" data-category="${escService(cat.name)}" type="button">Explore &amp; book →</button></article>`).join('');
+  bookingServiceOptions.innerHTML=Object.keys(serviceOptions).map(cat=>{const rows=serviceOptions[cat],groups=[...new Set(rows.map(r=>r.group||'Other treatments'))];return `<section class="booking-service-group" data-category="${escService(cat)}"><h4>${escService(cat)}</h4>${groups.map(g=>`<div class="cee-service-subgroup">${groups.length>1?`<h5>${escService(g)}</h5>`:''}${rows.filter(r=>(r.group||'Other treatments')===g).map(r=>`<label class="booking-service-option"><input type="checkbox" name="services" value="${escService(r.name)}" data-rate-key="${escService(r.key)}"><span>${escService(r.name)}${r.description?`<small class="cee-treatment-note">${escService(r.description)}</small>`:''}</span><strong>${r.price===null?'Enquire on WhatsApp':'₦'+r.price.toLocaleString('en-NG')}</strong></label>`).join('')}</div>`).join('')}</section>`}).join('');
+  const query=new URLSearchParams(location.search),requested=query.get('service');
+  if(requested){const boxes=[...bookingServiceOptions.querySelectorAll('input[name="services"]')];const match=boxes.find(b=>b.value.toLowerCase()===requested.toLowerCase())||boxes.find(b=>b.value.toLowerCase().includes(requested.toLowerCase()));if(match)match.checked=true;}
+  ceeCatalogReady=true;next.disabled=false; updateAppointmentType();
+  document.dispatchEvent(new CustomEvent('cee-service-catalog-ready',{detail:{category:c.categories.find(x=>x.id===query.get('category'))?.name||'All'}}));
+ }).catch(()=>{bookingServiceOptions.innerHTML='<p role="alert">The current service menu could not load. Refresh the page or contact us on WhatsApp.</p>';});
+ bookingServiceOptions.addEventListener('change',updateAppointmentType);
 }
+function selectedModes(names){const rows=ceeServiceRows.filter(r=>names.includes(r.name));return {home:rows.some(r=>r.mode==='home'||/massage/i.test(r.name)),studio:rows.some(r=>r.mode==='studio')};}
 function updateAppointmentType() {
   const selected = [...document.querySelectorAll('input[name="services"]:checked')].map(x => x.value);
-  const massageSelected = selected.some(x => /massage/i.test(x));
+  const modes=selectedModes(selected); const massageSelected=modes.home;
   if (bookingType) {
     if (massageSelected) { bookingType.value = "Home service"; bookingType.disabled = true; }
-    else { bookingType.disabled = false; }
+    else if(modes.studio){ bookingType.value="Walk-in / Studio";bookingType.disabled=true; } else { bookingType.disabled = false; }
   }
   if (homeAddressWrap) homeAddressWrap.hidden = !(massageSelected || bookingType?.value === "Home service");
   if (bookingAddress) bookingAddress.required = !homeAddressWrap.hidden;
@@ -91,16 +92,18 @@ if (bookingForm) bookingForm.addEventListener("submit", async (event) => {
   const date = String(data.get("date"));
   if (new Date(date + "T12:00:00").getDay() === 0) { alert("The studio is closed on Sundays. Please choose Monday to Saturday."); return; }
   const selected = data.getAll("services");
+  if (!ceeCatalogReady) { alert("Services are still loading. Please refresh if needed."); return; }
   if (!selected.length) { alert("Please select at least one service."); return; }
-  const massageSelected = selected.some(x => /massage/i.test(x));
-  const appointmentType = massageSelected ? "Home service" : String(data.get("appointmentType") || "");
+  const modes=selectedModes(selected); const massageSelected=modes.home;
+  if(modes.home&&modes.studio){alert("Please request home-only and studio-only treatments separately.");return;}
+  const appointmentType = modes.home ? "Home service" : modes.studio ? "Walk-in / Studio" : String(data.get("appointmentType") || "");
   if (!appointmentType) { alert("Please choose walk-in/studio or home service."); return; }
   const address = String(data.get("address") || "").trim();
   if (appointmentType === "Home service" && !address) { alert("Please enter your home service address."); return; }
   // Save the request before offering the WhatsApp handoff.
   const submitButton = bookingForm.querySelector('button[type="submit"]');
   if (submitButton) { submitButton.disabled = true; submitButton.textContent = "Saving appointment…"; }
-  const appointmentPayload = {name:String(data.get("name")),phone:String(data.get("phone")),date,time:String(data.get("time")).replace(/\s*(am|pm)/i, "").replace(/^0?(\d{1,2}):(\d{2})$/, (_,h,m)=>{let hour=Number(h);const ap=String(data.get("time")).toLowerCase().includes("pm");if(hour===12)hour=ap?12:0;else if(ap)hour+=12;return String(hour).padStart(2,"0")+":"+m;}),services:selected,appointment_type:appointmentType,address,notes:String(data.get("notes")||"")};
+  const appointmentPayload = {name:String(data.get("name")),phone:String(data.get("phone")),date,time:String(data.get("time")).replace(/\s*(am|pm)/i, "").replace(/^0?(\d{1,2}):(\d{2})$/, (_,h,m)=>{let hour=Number(h);const ap=String(data.get("time")).toLowerCase().includes("pm");if(hour===12)hour=ap?12:0;else if(ap)hour+=12;return String(hour).padStart(2,"0")+":"+m;}),services:selected,appointment_type:appointmentType,address,source:String(data.get("source")||""),notes:String(data.get("notes")||"")};
   let saved;
   try {
     const response=await fetch("/api/appointments",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(appointmentPayload)});
@@ -116,6 +119,7 @@ if (bookingForm) bookingForm.addEventListener("submit", async (event) => {
     appointmentType === "Home service" ? "Home service address: " + address : "",
     "Preferred date: " + date, "Preferred start time: " + data.get("time"),
     ...selected.map(n=>{const r=ceeServiceRows.find(x=>x.name===n),p=r?ceeServiceRate(r,ceeServiceContent):null;return n+": "+(p===null?"Confirm rate":"₦"+p.toLocaleString("en-NG"));}),
+    data.get("source") ? "How I heard about Cee Beauty: " + data.get("source") : "",
     data.get("notes") ? "Additional notes: " + data.get("notes") : ""
   ].filter(Boolean).join("\n");
   window.ceeTrack?.("generate_lead",{lead_source:"appointment_request"});
